@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Client
+actor Vendeur
+actor Administrateur
+actor "Passerelle de paiement" as Paiement
+actor Transporteur
+Visiteur <|-- Client
+rectangle "Place de marché multi-vendeurs" {
+ usecase "Consulter catalogue" as UC1
+ usecase "Rechercher avec filtres" as UC2
+ usecase "Gérer panier" as UC3
+ usecase "Passer commande" as UC4
+ usecase "Payer commande" as UC5
+ usecase "Suivre colis" as UC6
+ usecase "Déposer avis" as UC7
+ usecase "Gérer offres et stocks" as UC8
+ usecase "Préparer et expédier" as UC9
+ usecase "Modérer boutiques" as UC10
+ usecase "Gérer catégories et commissions" as UC11
+}
+Visiteur --> UC1
+Visiteur --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Client --> UC7
+Vendeur --> UC8
+Vendeur --> UC9
+Administrateur --> UC10
+Administrateur --> UC11
+UC5 --> Paiement
+UC6 --> Transporteur
+@enduml
