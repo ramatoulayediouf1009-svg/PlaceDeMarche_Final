@@ -27,7 +27,16 @@ public class MainApp extends Application {
   Button connexion=new Button("Se connecter");
   Button visiteur=new Button("Continuer comme visiteur");
   HBox auth=new HBox(8,email,mdp,connexion,visiteur);
-  TextField recherche=new TextField();recherche.setPromptText("Rechercher un produit...");
+  TextField recherche = new TextField();
+recherche.setPromptText("Rechercher un produit...");
+
+TextField prixMin = new TextField();
+prixMin.setPromptText("Prix minimum");
+
+TextField prixMax = new TextField();
+prixMax.setPromptText("Prix maximum");
+
+CheckBox disponible = new CheckBox("Disponible uniquement");
   Button chercher=new Button("Rechercher");
   Button ajouter=new Button("Ajouter au panier");
   Button payer=new Button("Valider et payer (simulation)");
