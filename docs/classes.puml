@@ -1,44 +1,86 @@
-@startuml
+@startuml classes
 skinparam classAttributeIconSize 0
-class Utilisateur { id: long
-nom: String
-email: String
-role: Role }
-class Boutique { id: long
-nom: String
-statut: StatutBoutique }
-class Produit { id: long
-nom: String
-description: String
-marque: String }
-class Categorie { id: long
-nom: String }
-class Offre { id: long
-prix: BigDecimal
-stockPhysique: int
-stockReserve: int
-etat: EtatOffre }
-class Panier { id: long }
-class LignePanier { offreId: long
-quantite: int }
-class Commande { id: long
-dateCreation: LocalDateTime
-total: BigDecimal
-statut: StatutCommande }
-class SousCommande { id: long
-statut: StatutSousCommande }
-class LigneCommande { id: long
-prixUnitaire: BigDecimal
-quantite: int
-commission: BigDecimal }
-class Paiement { id: long
-transactionId: String
-montant: BigDecimal }
-class Expedition { id: long
-numeroSuivi: String }
-class Avis { id: long
-note: int
-commentaire: String }
+
+class Utilisateur {
+  id: long
+  nom: String
+  email: String
+  role: Role
+}
+
+class Boutique {
+  id: long
+  nom: String
+  statut: StatutBoutique
+}
+
+class Produit {
+  id: long
+  nom: String
+  description: String
+  marque: String
+}
+
+class Categorie {
+  id: long
+  nom: String
+}
+
+class Offre {
+  id: long
+  prix: BigDecimal
+  stockPhysique: int
+  stockReserve: int
+  etat: EtatOffre
+}
+
+class Panier {
+  id: long
+}
+
+class LignePanier {
+  offreId: long
+  quantite: int
+}
+
+class Commande {
+  id: long
+  dateCreation: LocalDateTime
+  total: BigDecimal
+  statut: StatutCommande
+}
+
+class SousCommande {
+  id: long
+  statut: StatutSousCommande
+}
+
+class LigneCommande {
+  id: long
+  prixUnitaire: BigDecimal
+  quantite: int
+  commission: BigDecimal
+}
+
+class Paiement {
+  id: long
+  transactionId: String
+  montant: BigDecimal
+}
+
+class Livraison {
+  id: long
+  numeroSuivi: String
+  transporteur: String
+  statut: StatutLivraison
+}
+
+class Avis {
+  id: long
+  note: int
+  commentaire: String
+}
+
 Utilisateur "1" -- "0..1" Boutique : vendeur
 Categorie "1" -- "0..*" Produit
 Produit "1" -- "0..*" Offre
@@ -50,14 +92,7 @@ Commande "1" *-- "1..*" SousCommande
 SousCommande "1" *-- "1..*" LigneCommande
 Offre "1" -- "0..*" LigneCommande
 Commande "1" -- "0..*" Paiement
-SousCommande "1" -- "0..1" Expedition
+SousCommande "1" -- "0..1" Livraison
 LigneCommande "1" -- "0..1" Avis
-note right of Offre
-Un produit peut être proposé
-par plusieurs boutiques.
-end note
-note right of Commande
-Une commande est découpée
-en une sous-commande par boutique.
-end note
+
 @enduml
